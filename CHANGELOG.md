@@ -6,6 +6,7 @@ All notable changes to `@mihaicristiancondrea/workshop-expressive-web-components
 
 ### Added
 
+- Added `<ws-timeline>` and `<ws-timeline-item>` for vertical, chronological lists such as upcoming sessions, with a `current` marker state, `--ws-timeline-*` styling hooks, and a `@mihaicristiancondrea/workshop-expressive-web-components/timeline` subpath export.
 - Added `variant` property to `<ws-app-bar>` supporting `'gradient'` (frosted vertical transparent-gradient with 20px blur and specular highlight), `'transparent'`, and `'standard'` opaque modes.
 - Added `variant` (`'elevated'`, `'outlined'`, `'filled'`) and `interactive` properties to `<ws-card>` with hover lift.
 - Added `<ws-checkbox>` form control with binary and `indeterminate` tri-state selection, `ElementInternals` form participation (`name`, `value`, `required`, form reset, and restore), density sizes (`small`, `medium`, `large`), and spring-animated stroke transitions.

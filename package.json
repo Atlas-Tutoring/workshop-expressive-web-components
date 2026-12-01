@@ -177,6 +177,10 @@
       "types": "./dist/components/tabs/index.d.ts",
       "import": "./dist/components/tabs/index.js"
     },
+    "./timeline": {
+      "types": "./dist/components/timeline/index.d.ts",
+      "import": "./dist/components/timeline/index.js"
+    },
     "./text-field": {
       "types": "./dist/components/text-field/index.d.ts",
       "import": "./dist/components/text-field/index.js"

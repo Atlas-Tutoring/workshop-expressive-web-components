@@ -21,6 +21,8 @@ import './components/time-picker/ws-time-picker.js';
 import './components/chip/ws-chip.js';
 import './components/dropdown/ws-dropdown.js';
 import './components/badge/ws-badge.js';
+import './components/timeline/ws-timeline.js';
+import './components/timeline/ws-timeline-item.js';
 import './components/color-picker/ws-color-picker.js';
 import './components/docs-shell/ws-docs-shell.js';
 import './components/docs-shell/ws-hero.js';
@@ -94,6 +96,8 @@ export type {
 
 export {WsBadge} from './components/badge/index.js';
 export type {WsBadgeTone} from './components/badge/index.js';
+
+export {WsTimeline, WsTimelineItem} from './components/timeline/index.js';
 
 export {
   WS_ACCENT_PRESETS,
