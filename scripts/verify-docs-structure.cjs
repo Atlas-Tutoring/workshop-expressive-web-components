@@ -281,6 +281,8 @@ const requiredBundledElements = [
   'ws-tabs',
   'ws-text-field',
   'ws-badge',
+  'ws-timeline',
+  'ws-timeline-item',
   'ws-color-picker',
 ];
 
