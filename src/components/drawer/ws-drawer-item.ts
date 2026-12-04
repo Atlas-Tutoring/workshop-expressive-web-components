@@ -34,6 +34,14 @@ export class WsDrawerItem extends LitElement {
   @property()
   badge = '';
 
+  /**
+   * Optional accessible text for the badge, such as "3 upcoming". When set,
+   * the visible badge is hidden from assistive technology and this text is
+   * read after the title instead, so a bare count gains its meaning.
+   */
+  @property({attribute: 'badge-label'})
+  badgeLabel = '';
+
   /** Optional progress value from 0 to 1. */
   @property({type: Number})
   progress?: number;
@@ -99,7 +107,12 @@ export class WsDrawerItem extends LitElement {
         ${progressValue !== undefined && progressValue >= 1
           ? this.renderCompleteIcon()
           : nothing}
-        ${this.badge ? html`<span class="badge">${this.badge}</span>` : nothing}
+        ${this.badge
+          ? html`<span class="badge" aria-hidden=${this.badgeLabel ? 'true' : nothing}>${this.badge}</span>`
+          : nothing}
+        ${this.badge && this.badgeLabel
+          ? html`<span class="visually-hidden">, ${this.badgeLabel}</span>`
+          : nothing}
         ${this.hasChildren ? this.renderDisclosureIcon() : nothing}
       </div>
 

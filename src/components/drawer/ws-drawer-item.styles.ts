@@ -199,6 +199,16 @@ export const wsDrawerItemStyles = css`
     padding: var(--ws-drawer-badge-padding-block, 2px) var(--ws-spacing-sm, 8px);
   }
 
+  .visually-hidden {
+    block-size: 1px;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    inline-size: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+  }
+
   :host([selected]) .badge {
     background: color-mix(in srgb, currentcolor 18%, transparent);
     color: currentcolor;
