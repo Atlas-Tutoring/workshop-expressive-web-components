@@ -119,6 +119,7 @@ order: 4
 | `ws-drawer-item`     | `title`            | `string`  | —       | Primary label.                                             |
 | `ws-drawer-item`     | `subtitle`         | `string`  | —       | Optional supporting label.                                 |
 | `ws-drawer-item`     | `badge`            | `string`  | —       | Optional count or short status.                            |
+| `ws-drawer-item`     | `badge-label`      | `string`  | —       | Accessible text read instead of the badge, e.g. `3 upcoming`. |
 | `ws-drawer-item`     | `progress`         | `number`  | —       | Progress value from 0 to 1; `1` shows a completion check.  |
 | `ws-drawer-item`     | `expanded`         | `boolean` | `false` | Shows nested drawer items.                                 |
 | `ws-drawer-item`     | `selected`         | `boolean` | `false` | Reflects selected state. Usually controlled by the drawer. |
@@ -146,6 +147,7 @@ order: 4
 - Keep navigation labels unique and concise.
 - Do not put essential destinations only inside a disabled item.
 - Use badges for short status only; place longer explanations in page content.
+- Give a bare count a `badge-label` (for example `badge="3" badge-label="3 upcoming"`) so screen readers announce "Sessions, 3 upcoming" instead of "Sessions 3".
 
 ## Design notes
 

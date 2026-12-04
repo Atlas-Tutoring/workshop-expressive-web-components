@@ -6,6 +6,7 @@ All notable changes to `@mihaicristiancondrea/workshop-expressive-web-components
 
 ### Added
 
+- Added `badge-label` to `<ws-drawer-item>`: accessible text read after the title in place of the visible badge, so a count such as `badge="3"` can be announced as "3 upcoming".
 - Added `<ws-timeline>` and `<ws-timeline-item>` for vertical, chronological lists such as upcoming sessions, with a `current` marker state, `--ws-timeline-*` styling hooks, and a `@mihaicristiancondrea/workshop-expressive-web-components/timeline` subpath export.
 - Added `variant` property to `<ws-app-bar>` supporting `'gradient'` (frosted vertical transparent-gradient with 20px blur and specular highlight), `'transparent'`, and `'standard'` opaque modes.
 - Added `variant` (`'elevated'`, `'outlined'`, `'filled'`) and `interactive` properties to `<ws-card>` with hover lift.

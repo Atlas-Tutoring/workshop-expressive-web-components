@@ -136,6 +136,21 @@ suite('ws-drawer', () => {
     assert.deepEqual(event.detail, {itemId: 'dashboard'});
   });
 
+  test('reads a badge-label instead of the bare badge', async () => {
+    const item = await fixture<WsDrawerItem>(html`
+      <ws-drawer-item item-id="sessions" title="Sessions" badge="3" badge-label="3 upcoming"></ws-drawer-item>
+    `);
+    const badge = item.shadowRoot!.querySelector('.badge')!;
+    assert.equal(badge.textContent, '3');
+    assert.equal(badge.getAttribute('aria-hidden'), 'true');
+    assert.equal(item.shadowRoot!.querySelector('.visually-hidden')!.textContent, ', 3 upcoming');
+
+    item.badgeLabel = '';
+    await item.updateComplete;
+    assert.isFalse(badge.hasAttribute('aria-hidden'));
+    assert.isNull(item.shadowRoot!.querySelector('.visually-hidden'));
+  });
+
   test('renders item metadata, icon slot, badge, subtitle, and progress', async () => {
     const item = await fixture<WsDrawerItem>(html`
       <ws-drawer-item
