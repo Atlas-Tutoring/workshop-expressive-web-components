@@ -6,6 +6,7 @@ All notable changes to `@mihaicristiancondrea/workshop-expressive-web-components
 
 ### Added
 
+- Added `--ws-drawer-badge-background` and `--ws-drawer-badge-color` to `<ws-drawer-item>` for styling the trailing badge (for example a solid "Here" tag) without changing `--ws-color-primary`.
 - Added `badge-label` to `<ws-drawer-item>`: accessible text read after the title in place of the visible badge, so a count such as `badge="3"` can be announced as "3 upcoming".
 - Added `<ws-timeline>` and `<ws-timeline-item>` for vertical, chronological lists such as upcoming sessions, with a `current` marker state, `--ws-timeline-*` styling hooks, and a `@mihaicristiancondrea/workshop-expressive-web-components/timeline` subpath export.
 - Added `variant` property to `<ws-app-bar>` supporting `'gradient'` (frosted vertical transparent-gradient with 20px blur and specular highlight), `'transparent'`, and `'standard'` opaque modes.
@@ -30,6 +31,7 @@ All notable changes to `@mihaicristiancondrea/workshop-expressive-web-components
 
 ### Fixed
 
+- Fixed `<ws-drawer-category>` and nested `<ws-drawer-item>` rows growing wider than the drawer when a title did not fit, which pushed trailing badges and completion checks out of view and left a horizontal scrollbar in the drawer. Long titles now ellipsize.
 - Fixed documentation navigation, GitHub links, and package repository metadata after moving the project to the Atlas-Tutoring organization.
 - Fixed `<ws-color-picker>` triggering a Lit update lifecycle warning (`change-in-update`) during popover alignment adjustments.
 - Fixed `<ws-drawer-item>` and `<ws-button>` mutating host attributes and style properties during `render()`, moving mutations into `willUpdate()` to respect pure render lifecycle constraints.

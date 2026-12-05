@@ -186,13 +186,12 @@ export const wsDrawerItemStyles = css`
   }
 
   .badge {
-    background: color-mix(
-      in srgb,
-      var(--ws-color-primary, #7c5cff) 12%,
-      transparent
+    background: var(
+      --ws-drawer-badge-background,
+      color-mix(in srgb, var(--ws-color-primary, #7c5cff) 12%, transparent)
     );
     border-radius: var(--ws-shape-extra-small, 4px);
-    color: var(--ws-color-primary, #7c5cff);
+    color: var(--ws-drawer-badge-color, var(--ws-color-primary, #7c5cff));
     flex: 0 0 auto;
     font: var(--ws-typography-label-small);
     font-weight: 700;
@@ -232,6 +231,9 @@ export const wsDrawerItemStyles = css`
 
   .children {
     display: grid;
+    /* minmax(0, 1fr): nested rows never grow wider than the item, so long titles ellipsize
+       instead of pushing trailing badges and completion checks out of view. */
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 0fr;
     margin-block-start: 0;
     opacity: 0;

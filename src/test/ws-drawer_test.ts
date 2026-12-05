@@ -136,6 +136,25 @@ suite('ws-drawer', () => {
     assert.deepEqual(event.detail, {itemId: 'dashboard'});
   });
 
+  test('rows never grow wider than the drawer for a long title', async () => {
+    const el = await fixture<WsDrawer>(html`
+      <ws-drawer style="--ws-drawer-width: 240px">
+        <ws-drawer-category category="Content">
+          <ws-drawer-item item-id="group" title="Group" expanded>
+            <ws-drawer-item item-id="long" title="A very long nested title that cannot possibly fit on one line" badge="Here"></ws-drawer-item>
+          </ws-drawer-item>
+        </ws-drawer-category>
+      </ws-drawer>
+    `);
+    const category = el.querySelector('ws-drawer-category')!;
+    const nested = el.querySelector<WsDrawerItem>('ws-drawer-item[item-id="long"]')!;
+    await nested.updateComplete;
+    const content = el.shadowRoot!.querySelector('.content')!;
+    assert.isAtMost(category.shadowRoot!.querySelector('.items')!.getBoundingClientRect().width, content.getBoundingClientRect().width + 0.5);
+    assert.isAtMost(nested.getBoundingClientRect().right, content.getBoundingClientRect().right + 0.5);
+    assert.equal(content.scrollWidth, content.clientWidth, 'no horizontal overflow');
+  });
+
   test('reads a badge-label instead of the bare badge', async () => {
     const item = await fixture<WsDrawerItem>(html`
       <ws-drawer-item item-id="sessions" title="Sessions" badge="3" badge-label="3 upcoming"></ws-drawer-item>
