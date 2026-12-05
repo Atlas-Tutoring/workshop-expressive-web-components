@@ -136,6 +136,34 @@ order: 4
 | `ws-drawer-item`     | `icon`   | Optional leading icon.         |
 | `ws-drawer-item`     | default  | Nested drawer items.           |
 
+## CSS custom properties
+
+| Element          | Property                                  | Default                                 | Description                                                  |
+| ---------------- | ----------------------------------------- | --------------------------------------- | ------------------------------------------------------------ |
+| `ws-drawer-item` | `--ws-drawer-item-padding-block`          | `--ws-spacing-md`                       | Row padding above and below the content.                     |
+| `ws-drawer-item` | `--ws-drawer-item-padding-inline-start`   | `--ws-spacing-md`                       | Row padding before the icon; nesting indent is added to it.  |
+| `ws-drawer-item` | `--ws-drawer-item-padding-inline-end`     | `--ws-spacing-sm`                       | Row padding after the trailing badge or icon.                |
+| `ws-drawer-item` | `--ws-drawer-item-subtitle-color`         | `--ws-color-on-surface-variant`         | Colour of the `subtitle` (meta) line.                        |
+| `ws-drawer-item` | `--ws-drawer-item-selected-subtitle-color`| row text at 82%                         | Colour of the `subtitle` line on the selected row.           |
+| `ws-drawer-item` | `--ws-drawer-badge-background`            | primary at 12%                          | Background of the trailing badge.                            |
+| `ws-drawer-item` | `--ws-drawer-badge-color`                 | `--ws-color-primary`                    | Text colour of the trailing badge.                           |
+| `ws-drawer-item` | `--ws-drawer-badge-font`                  | `--ws-typography-label-small`           | Font shorthand of the trailing badge.                        |
+| `ws-drawer-item` | `--ws-drawer-badge-font-weight`           | `700`                                   | Font weight of the trailing badge.                           |
+| `ws-drawer-item` | `--ws-drawer-badge-letter-spacing`        | `normal`                                | Letter spacing of the trailing badge.                        |
+| `ws-drawer-item` | `--ws-drawer-badge-text-transform`        | `none`                                  | Text transform of the trailing badge, e.g. `uppercase`.      |
+| `ws-drawer-item` | `--ws-drawer-badge-radius`                | `--ws-shape-extra-small`                | Corner radius of the trailing badge.                         |
+| `ws-drawer-item` | `--ws-drawer-badge-padding-block`         | `2px`                                   | Badge padding above and below the text.                      |
+| `ws-drawer-item` | `--ws-drawer-badge-padding-inline`        | `--ws-spacing-sm`                       | Badge padding before and after the text.                     |
+
+Set them on `ws-drawer` (they inherit) to style every row, for example two-line rows with a title and a meta line:
+
+```html
+<ws-drawer style="--ws-drawer-item-padding-block: 10px; --ws-drawer-item-padding-inline-start: 14px; --ws-drawer-item-padding-inline-end: 14px;">
+  <ws-drawer-item item-id="l1" title="Variables and Data Types" subtitle="4/4"></ws-drawer-item>
+  <ws-drawer-item item-id="l2" title="Reading notes" subtitle="Reading · 1 min"></ws-drawer-item>
+</ws-drawer>
+```
+
 ## Events
 
 | Event                  | Detail             | Description                                      |
