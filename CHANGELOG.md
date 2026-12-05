@@ -4,6 +4,8 @@ All notable changes to `@mihaicristiancondrea/workshop-expressive-web-components
 
 ## Unreleased
 
+## 0.3.3
+
 ### Added
 
 - Added `--ws-drawer-item-padding-block`, `--ws-drawer-item-padding-inline-start`, `--ws-drawer-item-padding-inline-end`, `--ws-drawer-item-subtitle-color` and `--ws-drawer-item-selected-subtitle-color` to `<ws-drawer-item>`, so two-line rows (`title` plus a `subtitle` meta line) can match a design's row padding and meta colours, on the selected row too. Without them rows keep their previous padding and colours.
