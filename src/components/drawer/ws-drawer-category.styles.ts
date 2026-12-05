@@ -9,6 +9,8 @@ export const wsDrawerCategoryStyles = css`
   }
   section {
     display: grid;
+    /* minmax(0, 1fr): the items column never grows past the drawer for a long title. */
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--ws-drawer-category-gap, var(--ws-spacing-sm, 8px));
   }
   h2 {

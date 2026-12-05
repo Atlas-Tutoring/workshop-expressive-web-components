@@ -108,7 +108,7 @@ export class WsDrawerItem extends LitElement {
           ? this.renderCompleteIcon()
           : nothing}
         ${this.badge
-          ? html`<span class="badge" aria-hidden=${this.badgeLabel ? 'true' : nothing}>${this.badge}</span>`
+          ? html`<span class="badge" aria-hidden=${ifDefined(this.badgeLabel ? 'true' : undefined)}>${this.badge}</span>`
           : nothing}
         ${this.badge && this.badgeLabel
           ? html`<span class="visually-hidden">, ${this.badgeLabel}</span>`
