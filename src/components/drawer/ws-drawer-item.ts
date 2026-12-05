@@ -9,6 +9,21 @@ import type {WsDrawerItemClickDetail} from './ws-drawer.js';
  *
  * @slot icon - Optional leading icon content.
  * @slot - Nested `ws-drawer-item` children.
+ *
+ * @cssprop --ws-drawer-item-padding-block - Row padding above and below the content. Defaults to `--ws-spacing-md`.
+ * @cssprop --ws-drawer-item-padding-inline-start - Row padding before the icon (nesting indent is added on top). Defaults to `--ws-spacing-md`.
+ * @cssprop --ws-drawer-item-padding-inline-end - Row padding after the trailing badge or icon. Defaults to `--ws-spacing-sm`.
+ * @cssprop --ws-drawer-item-subtitle-color - Colour of the `subtitle` line. Defaults to `--ws-color-on-surface-variant`.
+ * @cssprop --ws-drawer-item-selected-subtitle-color - Colour of the `subtitle` line on the selected row. Defaults to the row text at 82%.
+ * @cssprop --ws-drawer-badge-background - Background of the trailing badge.
+ * @cssprop --ws-drawer-badge-color - Text colour of the trailing badge.
+ * @cssprop --ws-drawer-badge-font - Font shorthand of the trailing badge. Defaults to `--ws-typography-label-small`.
+ * @cssprop --ws-drawer-badge-font-weight - Font weight of the trailing badge. Defaults to 700.
+ * @cssprop --ws-drawer-badge-letter-spacing - Letter spacing of the trailing badge. Defaults to `normal`.
+ * @cssprop --ws-drawer-badge-text-transform - Text transform of the trailing badge, e.g. `uppercase`. Defaults to `none`.
+ * @cssprop --ws-drawer-badge-radius - Corner radius of the trailing badge. Defaults to `--ws-shape-extra-small`.
+ * @cssprop --ws-drawer-badge-padding-block - Badge padding above and below the text. Defaults to 2px.
+ * @cssprop --ws-drawer-badge-padding-inline - Badge padding before and after the text. Defaults to `--ws-spacing-sm`.
  */
 @customElement('ws-drawer-item')
 export class WsDrawerItem extends LitElement {
@@ -86,6 +101,9 @@ export class WsDrawerItem extends LitElement {
         role="button"
         tabindex=${this.disabled ? '-1' : '0'}
         aria-disabled=${this.disabled ? 'true' : 'false'}
+        aria-current=${ifDefined(
+          this.selected && !this.hasChildren ? 'page' : undefined
+        )}
         aria-expanded=${ifDefined(
           this.hasChildren ? (this.expanded ? 'true' : 'false') : undefined
         )}

@@ -170,6 +170,95 @@ suite('ws-drawer', () => {
     assert.isNull(item.shadowRoot!.querySelector('.visually-hidden'));
   });
 
+  test('two-line rows take padding and subtitle colours from custom properties', async () => {
+    const el = await fixture<WsDrawer>(html`
+      <ws-drawer
+        selected-item-id="b"
+        style="--ws-drawer-item-padding-block: 10px; --ws-drawer-item-padding-inline-start: 14px; --ws-drawer-item-padding-inline-end: 14px; --ws-drawer-item-subtitle-color: rgb(94, 94, 90); --ws-drawer-item-selected-subtitle-color: rgb(200, 199, 194)"
+      >
+        <ws-drawer-item item-id="a" title="Variables" subtitle="4/4"></ws-drawer-item>
+        <ws-drawer-item item-id="b" title="Loops" subtitle="Reading · 1 min"></ws-drawer-item>
+      </ws-drawer>
+    `);
+    const [first, second] = Array.from(el.querySelectorAll<WsDrawerItem>('ws-drawer-item'));
+    await first.updateComplete;
+    await second.updateComplete;
+    const row = getComputedStyle(first.shadowRoot!.querySelector('.item')!);
+    assert.equal(row.paddingTop, '10px');
+    assert.equal(row.paddingBottom, '10px');
+    assert.equal(row.paddingLeft, '14px');
+    assert.equal(row.paddingRight, '14px');
+    assert.equal(getComputedStyle(first.shadowRoot!.querySelector('.subtitle')!).color, 'rgb(94, 94, 90)');
+    assert.isTrue(second.selected);
+    assert.equal(getComputedStyle(second.shadowRoot!.querySelector('.subtitle')!).color, 'rgb(200, 199, 194)');
+  });
+
+  test('exposes the selected row to assistive technology as the current page', async () => {
+    const el = await fixture<WsDrawer>(html`
+      <ws-drawer selected-item-id="b">
+        <ws-drawer-item item-id="a" title="A"></ws-drawer-item>
+        <ws-drawer-item item-id="b" title="B"></ws-drawer-item>
+      </ws-drawer>
+    `);
+    const [first, second] = Array.from(el.querySelectorAll<WsDrawerItem>('ws-drawer-item'));
+    await first.updateComplete;
+    await second.updateComplete;
+    assert.isNull(first.shadowRoot!.querySelector('.item')!.getAttribute('aria-current'));
+    assert.equal(second.shadowRoot!.querySelector('.item')!.getAttribute('aria-current'), 'page');
+  });
+
+  test('does not mark a selected parent row as the current page', async () => {
+    const el = await fixture<WsDrawer>(html`
+      <ws-drawer selected-item-id="parent">
+        <ws-drawer-item item-id="parent" title="Parent">
+          <ws-drawer-item item-id="child" title="Child"></ws-drawer-item>
+        </ws-drawer-item>
+      </ws-drawer>
+    `);
+    const parent = el.querySelector<WsDrawerItem>('ws-drawer-item[item-id="parent"]')!;
+    const child = el.querySelector<WsDrawerItem>('ws-drawer-item[item-id="child"]')!;
+    await parent.updateComplete;
+    await child.updateComplete;
+    assert.isTrue(parent.selected);
+    assert.isNull(parent.shadowRoot!.querySelector('.item')!.getAttribute('aria-current'));
+    assert.isNull(child.shadowRoot!.querySelector('.item')!.getAttribute('aria-current'));
+  });
+
+  test('keeps the default row padding without the custom properties', async () => {
+    const item = await fixture<WsDrawerItem>(html`<ws-drawer-item item-id="a" title="A" subtitle="Meta"></ws-drawer-item>`);
+    const row = getComputedStyle(item.shadowRoot!.querySelector('.item')!);
+    assert.equal(row.paddingTop, '12px');
+    assert.equal(row.paddingLeft, '12px');
+    assert.equal(row.paddingRight, '8px');
+  });
+
+  test('styles the badge as a square uppercase tag from custom properties', async () => {
+    const item = await fixture<WsDrawerItem>(html`
+      <ws-drawer-item
+        item-id="a"
+        title="A"
+        badge="Here"
+        style="--ws-drawer-badge-font: 10px/1 monospace; --ws-drawer-badge-font-weight: 500; --ws-drawer-badge-letter-spacing: 0.6px; --ws-drawer-badge-text-transform: uppercase; --ws-drawer-badge-radius: 0; --ws-drawer-badge-padding-block: 4px; --ws-drawer-badge-padding-inline: 5px"
+      ></ws-drawer-item>
+    `);
+    const badge = getComputedStyle(item.shadowRoot!.querySelector('.badge')!);
+    assert.equal(badge.fontSize, '10px');
+    assert.equal(badge.fontWeight, '500');
+    assert.equal(badge.letterSpacing, '0.6px');
+    assert.equal(badge.textTransform, 'uppercase');
+    assert.equal(badge.borderTopLeftRadius, '0px');
+    assert.equal(badge.paddingTop, '4px');
+    assert.equal(badge.paddingLeft, '5px');
+  });
+
+  test('keeps the default badge look without the badge custom properties', async () => {
+    const item = await fixture<WsDrawerItem>(html`<ws-drawer-item item-id="a" title="A" badge="3"></ws-drawer-item>`);
+    const badge = getComputedStyle(item.shadowRoot!.querySelector('.badge')!);
+    assert.equal(badge.fontWeight, '700');
+    assert.equal(badge.textTransform, 'none');
+    assert.equal(badge.paddingLeft, '8px');
+  });
+
   test('renders item metadata, icon slot, badge, subtitle, and progress', async () => {
     const item = await fixture<WsDrawerItem>(html`
       <ws-drawer-item

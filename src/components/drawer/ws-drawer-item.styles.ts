@@ -30,12 +30,15 @@ export const wsDrawerItemStyles = css`
     gap: var(--ws-spacing-md, 12px);
     min-block-size: var(--ws-drawer-item-min-height, 44px);
     outline: none;
-    padding-block: var(--ws-spacing-md, 12px);
+    padding-block: var(
+      --ws-drawer-item-padding-block,
+      var(--ws-spacing-md, 12px)
+    );
     padding-inline: calc(
-        var(--ws-spacing-md, 12px) +
+        var(--ws-drawer-item-padding-inline-start, var(--ws-spacing-md, 12px)) +
           (var(--ws-drawer-item-depth) * var(--ws-drawer-item-indent, 18px))
       )
-      var(--ws-spacing-sm, 8px);
+      var(--ws-drawer-item-padding-inline-end, var(--ws-spacing-sm, 8px));
     position: relative;
     transition: background-color var(--ws-motion-duration-medium, 180ms)
         var(--ws-motion-easing-standard, ease),
@@ -177,12 +180,18 @@ export const wsDrawerItemStyles = css`
   }
 
   .subtitle {
-    color: var(--ws-color-on-surface-variant, #626875);
+    color: var(
+      --ws-drawer-item-subtitle-color,
+      var(--ws-color-on-surface-variant, #626875)
+    );
     font: var(--ws-typography-label-small);
   }
 
   :host([selected]) .subtitle {
-    color: color-mix(in srgb, currentcolor 82%, transparent);
+    color: var(
+      --ws-drawer-item-selected-subtitle-color,
+      color-mix(in srgb, currentcolor 82%, transparent)
+    );
   }
 
   .badge {
@@ -190,12 +199,18 @@ export const wsDrawerItemStyles = css`
       --ws-drawer-badge-background,
       color-mix(in srgb, var(--ws-color-primary, #7c5cff) 12%, transparent)
     );
-    border-radius: var(--ws-shape-extra-small, 4px);
+    border-radius: var(
+      --ws-drawer-badge-radius,
+      var(--ws-shape-extra-small, 4px)
+    );
     color: var(--ws-drawer-badge-color, var(--ws-color-primary, #7c5cff));
     flex: 0 0 auto;
-    font: var(--ws-typography-label-small);
-    font-weight: 700;
-    padding: var(--ws-drawer-badge-padding-block, 2px) var(--ws-spacing-sm, 8px);
+    font: var(--ws-drawer-badge-font, var(--ws-typography-label-small));
+    font-weight: var(--ws-drawer-badge-font-weight, 700);
+    letter-spacing: var(--ws-drawer-badge-letter-spacing, normal);
+    padding: var(--ws-drawer-badge-padding-block, 2px)
+      var(--ws-drawer-badge-padding-inline, var(--ws-spacing-sm, 8px));
+    text-transform: var(--ws-drawer-badge-text-transform, none);
   }
 
   .visually-hidden {
