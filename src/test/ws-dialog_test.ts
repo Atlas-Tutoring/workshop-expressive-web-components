@@ -66,7 +66,8 @@ suite('ws-dialog', () => {
     assert.equal(contentStyle.display, 'grid');
     assert.equal(contentStyle.gap, '20px');
     assert.equal(actionsStyle.display, 'flex');
-    assert.equal(actionsStyle.justifyContent, 'flex-end');
+    // Chromium 158+ serialises `flex-end` as the logical `flow-end`.
+    assert.include(['flex-end', 'flow-end'], actionsStyle.justifyContent);
     assert.equal(actionsStyle.gap, '8px');
   });
 
