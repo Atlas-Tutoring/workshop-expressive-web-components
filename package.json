@@ -58,7 +58,7 @@
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.6",
-    "@11ty/eleventy-plugin-syntaxhighlight": "^4.0.0",
+    "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
     "@custom-elements-manifest/analyzer": "^0.6.3",
     "@eslint/js": "^9.39.5",
     "@open-wc/testing": "^4.0.0",
